@@ -235,7 +235,7 @@ class SyncResult:
 
     @property
     def taxa_sucesso(self) -> float:
-        total = self.novos + self.atualizados + self.cancelados + self.erros
+        total = self.novos + self.atualizados + self.cancelados + self.descartados + self.erros
         if total == 0:
             return 1.0
         return (self.novos + self.atualizados + self.cancelados) / total

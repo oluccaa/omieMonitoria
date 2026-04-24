@@ -175,7 +175,9 @@ class SyncService:
             tracker.result.novos       = sum(1 for v in vendas if v.tipo_registro == TipoRegistro.NOVO)
             tracker.result.atualizados = sum(1 for v in vendas if v.tipo_registro == TipoRegistro.ATUALIZADO)
             tracker.result.cancelados  = sum(1 for v in vendas if v.status == StatusPedido.CANCELADO)
-            tracker.result.descartados = len(erros)
+            # Descartados = pedidos válidos que não geraram venda
+            # (PV inválido, valor zero, vendedor desconhecido) = totalProcessados - totalVendas
+            tracker.result.descartados = len(pvs_processados) - len(vendas)
 
         # ── ETAPA 5: Calcular deletados ───────────────────────────────────
         # pvs_processados = todos os IDs válidos vindos da Omie neste ciclo
